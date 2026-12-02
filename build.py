@@ -16,7 +16,7 @@ ROOT = Path(__file__).parent
 
 PHONE = "+351 912 022 928"
 PHONE_HREF = "tel:+351912022928"
-EMAIL = "ksp@advogado.com"
+EMAIL = "ksp@kspadvogado.pt"
 ADDRESS_LX = "Avenida Engenheiro Duarte Pacheco, Torre 2, Piso 7, Escritório 9, Amoreiras, 1070-103 Lisboa"
 MAPS_LX = "https://www.google.com/maps/search/?api=1&query=Torres+das+Amoreiras+Torre+2+Lisboa"
 
@@ -44,14 +44,14 @@ CONTENT = {
         "facts": [
             ("Advogado", "Ordem dos Advogados Portuguesa · Cédula 67695L"),
             ("Primeiro contacto", "Breve contacto inicial, telefónico ou por email, para perceber a sua situação e confirmar se posso ajudar. Sem papelada, sem compromisso, apenas uma resposta direta.", "Gratuito"),
-            ("Atendimento", "Presencial ou por videochamada, com agendamento prévio.", "Segunda a Sexta · 10:00–18:00"),
+            ("Atendimento", "Presencial ou por videochamada, com agendamento prévio.", "Segunda a sexta-feira · 10:00–18:00"),
         ],
         "about_kicker": "Sobre mim",
         "about_title": "Advogado",
         "degrees": [
             "Licenciado em Direito",
             "Mestre em Direito e Prática Jurídica, especialidade de Direito Civil",
-            "Pós-Graduado em Direito da Insolvência e da Recuperação de Empresas",
+            "Pós-graduado em Direito da Insolvência e da Recuperação de Empresas",
         ],
         "about": [
             "Ao longo do meu percurso profissional, adquiri experiência em diferentes contextos jurídicos e empresariais, nomeadamente numa instituição bancária em Genebra, na Suíça, numa empresa de gestão de ativos (<em>asset management company</em>) em Lisboa, e em distintas sociedades de advogados em Lisboa, quer em prática generalista, quer em departamentos dedicados ao direito da insolvência e recuperação de empresas, direito das sociedades, direito do trabalho e direito imobiliário.",
@@ -99,15 +99,15 @@ CONTENT = {
             ("A informação e os documentos que partilho são confidenciais?", ["Sim. A atividade profissional do advogado está sujeita ao dever de segredo profissional, nos termos do Estatuto da Ordem dos Advogados.", "As informações e os documentos partilhados no âmbito da relação profissional são tratados com a confidencialidade e reserva exigidas pelo exercício da advocacia."]),
         ],
         "contact_kicker": "Contactos",
-        "contact_title": "A maioria dos problemas jurídicos agrava-se quanto mais tempo espera",
+        "contact_title": "A maioria dos problemas jurídicos agrava-se quanto mais tempo se espera",
         "contact_lead": "Ligue, envie um email ou agende o seu atendimento presencial.",
         "office_lx": "Lisboa, Portugal",
         "office_vs": "Viseu, Portugal",
         "by_appt": "Atendimento mediante marcação",
-        "hours": "Segunda a Sexta · 10:00–18:00",
+        "hours": "Segunda a sexta-feira · 10:00–18:00",
         "map": "Ver no mapa",
-        "phone_note": "Disponível de Segunda a Sexta, 10:00–18:00",
-        "email_note": "Respondo a todos os contactos iniciais num dia útil.",
+        "phone_note": "Disponível de segunda a sexta-feira, 10:00–18:00",
+        "email_note": "Respondo a todos os contactos iniciais no prazo de um dia útil.",
         "footer_nav": "Navegação",
         "footer_contact": "Contactos",
         "rights": "Todos os direitos reservados.",
@@ -159,7 +159,7 @@ CONTENT = {
             ("Insolvabilité, redressement d'entreprises et recouvrement de créances", "Procédures d'insolvabilité, PER et PEAP, déclaration de créances et recouvrement judiciaire et amiable."),
             ("Nationalité, immigration et résidence", "Demandes de nationalité portugaise, titres de séjour, visas et regroupement familial."),
             ("Droit civil et contrats", "Rédaction, relecture et négociation de contrats, responsabilité civile et conseil au quotidien."),
-            ("Contentieux civil", "Représentation devant les tribunaux et en modes alternatifs de règlement des litiges, de la phase précontentieuse au jugement."),
+            ("Contentieux civil", "Représentation devant les tribunaux et par les modes alternatifs de règlement des litiges, de la phase précontentieuse au jugement."),
         ],
         "services_label": "Autres services juridiques",
         "services": [
@@ -169,7 +169,7 @@ CONTENT = {
             "Traductions et certification de traductions",
             "Déclarations RCBE",
             "Obtention de NIF / NIPC au Portugal",
-            "Actes et procédures d'état civil, foncier et commercial",
+            "Actes et procédures d'état civil, de registre foncier et de registre du commerce",
         ],
         "faq_kicker": "Questions fréquentes",
         "faq_title": "Ce que l'on souhaite savoir avant de prendre rendez-vous",
@@ -182,7 +182,7 @@ CONTENT = {
             ("Ai-je besoin d'un avocat spécialisé ?", ["Pas toujours. La plupart des questions juridiques courantes peuvent être traitées efficacement par un avocat généraliste. Si votre dossier exige un spécialiste, je vous le dirai honnêtement."]),
             ("Quels frais dois-je prévoir ?", ["Cela dépend du dossier. Les honoraires varient selon la complexité de la situation juridique, le temps de travail prévisible, le degré de responsabilité engagé, l'urgence et les délais de procédure éventuellement applicables. D'autres frais peuvent s'ajouter (documents, frais de justice, dépens, etc.) selon le cas. Je clarifie tout lors de la consultation initiale."]),
             ("Dans quelles langues les services sont-ils proposés ?", ["Les services juridiques sont proposés en portugais et en français, mes deux langues maternelles, ainsi qu'en anglais.", "La communication peut se faire entièrement dans la langue de votre choix, du premier contact jusqu'au suivi du dossier."]),
-            ("Puis-je être accompagné sans résider au Portugal ?", ["Oui. Il est possible de suivre des questions juridiques liées au Portugal même lorsque le client réside à l'étranger.", "Grâce aux consultations par visioconférence et aux échanges par e-mail, de nombreux sujets peuvent être traités à distance, notamment en matière immobilière, contractuelle, sociétaire, successorale et de nationalité. Lorsque la procédure le permet, l'accompagnement peut se faire sans déplacement au Portugal."]),
+            ("Puis-je être accompagné sans résider au Portugal ?", ["Oui. Il est possible de suivre des questions juridiques liées au Portugal même lorsque le client réside à l'étranger.", "Grâce aux consultations par visioconférence et aux échanges par e-mail, de nombreux sujets peuvent être traités à distance, notamment en matière immobilière, contractuelle, successorale, de droit des sociétés et de nationalité. Lorsque la procédure le permet, l'accompagnement peut se faire sans déplacement au Portugal."]),
             ("Les informations et documents que je partage sont-ils confidentiels ?", ["Oui. L'activité d'avocat est soumise au secret professionnel, conformément au Statut de l'Ordre des Avocats portugais.", "Les informations et documents partagés dans le cadre de la relation professionnelle sont traités avec la confidentialité et la discrétion qu'exige l'exercice de la profession."]),
         ],
         "contact_kicker": "Contact",

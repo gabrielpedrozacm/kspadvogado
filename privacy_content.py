@@ -64,7 +64,7 @@ PRIVACY = {
         "title": "Politique de confidentialité",
         "updated": "Dernière mise à jour",
         "back": "Retour à l'accueil",
-        "intro": "Cette politique explique quelles données personnelles sont traitées lorsque vous consultez ce site ou me contactez, à quelles fins, et quels sont vos droits, conformément au Règlement général sur la protection des données (RGPD) et à la loi portugaise n.º 58/2019.",
+        "intro": "Cette politique explique quelles données personnelles sont traitées lorsque vous consultez ce site ou me contactez, à quelles fins, et quels sont vos droits, conformément au Règlement général sur la protection des données (RGPD) et à la loi portugaise n° 58/2019.",
         "sections": [
             ("1. Responsable du traitement", [
                 "Kilian de Sousa Pinget, avocat inscrit à l'Ordre des Avocats portugais sous le numéro professionnel 67695L.",
