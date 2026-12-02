@@ -14,7 +14,7 @@ ROOT = Path(__file__).parent
 
 PHONE = "+351 912 022 928"
 PHONE_HREF = "tel:+351912022928"
-EMAIL = "ksp@advogado.com"
+EMAIL = "ksp@kspadvogado.pt"
 ADDRESS_LX = "Avenida Engenheiro Duarte Pacheco, Torre 2, Piso 7, Escritório 9, Amoreiras, 1070-103 Lisboa"
 MAPS_LX = "https://www.google.com/maps/search/?api=1&query=Torres+das+Amoreiras+Torre+2+Lisboa"
 
