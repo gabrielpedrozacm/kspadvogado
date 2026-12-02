@@ -5,6 +5,8 @@ Uso:  python3 build.py
 Saída: index.html (PT), fr/index.html, en/index.html
 Para mudar um texto, edite o dicionário da língua em CONTENT e rode de novo.
 """
+import json
+from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -18,13 +20,16 @@ EMAIL = "ksp@advogado.com"
 ADDRESS_LX = "Avenida Engenheiro Duarte Pacheco, Torre 2, Piso 7, Escritório 9, Amoreiras, 1070-103 Lisboa"
 MAPS_LX = "https://www.google.com/maps/search/?api=1&query=Torres+das+Amoreiras+Torre+2+Lisboa"
 
+SITE = "https://kspadvogado.pt/"
+OG_LOCALE = {"pt": "pt_PT", "fr": "fr_FR", "en": "en_GB"}
+
 LANGS = [("pt", "PT", "Português", ""), ("fr", "FR", "Français", "fr/"), ("en", "EN", "English", "en/")]
 
 CONTENT = {
     "pt": {
         "html_lang": "pt-PT",
         "title": "Kilian de Sousa Pinget · Advogado em Lisboa e Viseu",
-        "description": "Advogado em Lisboa e Viseu. Apoio jurídico a particulares, famílias e empresas, em português, francês e inglês.",
+        "description": "Advogado em Lisboa e Viseu: trabalho, família e heranças, imobiliário, nacionalidade e empresas. Atendimento em português, francês e inglês.",
         "role": "Advogado",
         "nav": ["Sobre mim", "Áreas de Prática e Serviços", "Perguntas Frequentes", "Contactos"],
         "cta": "Marcar consulta",
@@ -111,7 +116,7 @@ CONTENT = {
     "fr": {
         "html_lang": "fr",
         "title": "Kilian de Sousa Pinget · Avocat à Lisbonne et Viseu",
-        "description": "Avocat au Portugal, à Lisbonne et Viseu. Conseil juridique pour particuliers, familles et entreprises, en français, portugais et anglais.",
+        "description": "Avocat francophone au Portugal, à Lisbonne et Viseu : immobilier, nationalité, famille et successions, travail, entreprises. En français, portugais et anglais.",
         "role": "Avocat",
         "nav": ["À propos", "Domaines et services", "Questions fréquentes", "Contact"],
         "cta": "Prendre rendez-vous",
@@ -198,7 +203,7 @@ CONTENT = {
     "en": {
         "html_lang": "en",
         "title": "Kilian de Sousa Pinget · Lawyer in Lisbon and Viseu",
-        "description": "Lawyer in Portugal, based in Lisbon and Viseu. Legal advice for individuals, families and businesses, in English, Portuguese and French.",
+        "description": "English-speaking lawyer in Portugal, based in Lisbon and Viseu: real estate, residency and nationality, family, employment and business law.",
         "role": "Lawyer",
         "nav": ["About", "Practice areas and services", "FAQ", "Contact"],
         "cta": "Book a consultation",
@@ -364,14 +369,88 @@ def options_page():
 """
 
 
+def structured_data(code, url):
+    """Dados estruturados schema.org (LegalService + Person) para o Google."""
+    c = CONTENT[code]
+    person = {
+        "@type": "Person",
+        "@id": SITE + "#kilian",
+        "name": "Kilian de Sousa Pinget",
+        "jobTitle": c["role"],
+        "image": SITE + "assets/kilian-pinget.webp",
+        "url": SITE,
+        "telephone": PHONE.replace(" ", ""),
+        "email": EMAIL,
+        "knowsLanguage": ["pt", "fr", "en"],
+        "hasCredential": {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "Cédula profissional 67695L",
+            "recognizedBy": {"@type": "Organization", "name": "Ordem dos Advogados", "url": "https://portal.oa.pt/"},
+        },
+    }
+    office = {
+        "@type": "LegalService",
+        "@id": SITE + "#escritorio",
+        "name": "Kilian de Sousa Pinget · " + c["role"],
+        "description": c["description"],
+        "url": url,
+        "logo": SITE + "assets/favicon.png",
+        "image": SITE + "assets/og-image.jpg",
+        "telephone": PHONE.replace(" ", ""),
+        "email": EMAIL,
+        "founder": {"@id": SITE + "#kilian"},
+        "employee": {"@id": SITE + "#kilian"},
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Avenida Engenheiro Duarte Pacheco, Torre 2, Piso 7, Escritório 9, Amoreiras",
+            "postalCode": "1070-103",
+            "addressLocality": "Lisboa",
+            "addressCountry": "PT",
+        },
+        "areaServed": [
+            {"@type": "City", "name": "Lisboa"},
+            {"@type": "City", "name": "Viseu"},
+            {"@type": "Country", "name": "Portugal"},
+        ],
+        "availableLanguage": ["Portuguese", "French", "English"],
+        "knowsAbout": [t for t, _ in c["areas"]],
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "10:00",
+            "closes": "18:00",
+        },
+        "inLanguage": c["html_lang"],
+    }
+    data = {"@context": "https://schema.org", "@graph": [office, person]}
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
+def sitemap():
+    """sitemap.xml com as três línguas ligadas entre si (as páginas de privacidade ficam de fora: são noindex)."""
+    links = "".join(
+        f'\n    <xhtml:link rel="alternate" hreflang="{lc}" href="{SITE}{p}"/>' for lc, _, _, p in LANGS
+    ) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>'
+    today = date.today().isoformat()
+    urls = "".join(
+        f"\n  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{today}</lastmod>{links}\n  </url>" for _, _, _, p in LANGS
+    )
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+            f"{urls}\n</urlset>\n")
+
+
 def page(code):
     c = CONTENT[code]
     depth = "" if code == "pt" else "../"
     a = depth + "assets/"
     nav = "".join(f'<a href="#{i}">{escape(t)}</a>' for i, t in zip(IDS, c["nav"]))
     alternates = "\n".join(
-        f'  <link rel="alternate" hreflang="{lc}" href="{(depth + p) or "./"}">' for lc, _, _, p in LANGS
-    )
+        f'  <link rel="alternate" hreflang="{lc}" href="{SITE}{p}">' for lc, _, _, p in LANGS
+    ) + f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}">'
+    url = SITE + dict((l, p) for l, _, _, p in LANGS)[code]
+    og_alt = "".join(
+        f'\n  <meta property="og:locale:alternate" content="{OG_LOCALE[lc]}">' for lc, *_ in LANGS if lc != code)
     points = "".join(f"<li>{ICON['check']}<span>{escape(p)}</span></li>" for p in c["hero_points"])
 
     facts = []
@@ -403,11 +482,22 @@ def page(code):
   <title>{escape(c['title'])}</title>
   <meta name="description" content="{escape(c['description'])}">
   <meta name="theme-color" content="#13221d">
+  <link rel="canonical" href="{url}">
+{alternates}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kilian de Sousa Pinget · {escape(c['role'])}">
+  <meta property="og:url" content="{url}">
   <meta property="og:title" content="{escape(c['title'])}">
   <meta property="og:description" content="{escape(c['description'])}">
-  <meta property="og:image" content="{a}logo-full-green.webp">
-{alternates}
+  <meta property="og:locale" content="{OG_LOCALE[code]}">{og_alt}
+  <meta property="og:image" content="{SITE}assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kilian de Sousa Pinget · Advogado · Avocat · Lawyer">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{a}favicon.png">
+  <link rel="apple-touch-icon" href="{a}favicon.png">
+  <script type="application/ld+json">{structured_data(code, url)}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -593,3 +683,5 @@ if __name__ == "__main__":
         pout = out.parent / PRIV_FILES[code]
         pout.write_text(privacy_page(code), encoding="utf-8")
         print("ok", pout.relative_to(ROOT))
+    (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
+    print("ok sitemap.xml")

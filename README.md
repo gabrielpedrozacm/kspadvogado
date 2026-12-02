@@ -33,3 +33,11 @@ Logótipo e foto em `assets/` (extraídos do onepage).
 
 Publicado com GitHub Pages (branch `main`, pasta raiz) no domínio `kspadvogado.pt` (ficheiro `CNAME`).
 Cada push para `main` atualiza o site em 1 a 2 minutos.
+
+## Google (SEO)
+
+`python3 build.py` gera também, em cada página: URL canónico, `hreflang` absolutos (com `x-default` → PT),
+Open Graph/Twitter com `assets/og-image.jpg` (1200×630, imagem de partilha), e dados estruturados
+schema.org (`LegalService` + `Person`) com morada, horário, línguas e áreas de prática.
+O `sitemap.xml` também é gerado pelo `build.py` (só as três páginas principais; as de privacidade são `noindex`).
+Se mudar a morada, telefone ou horário, mude também no Perfil de Empresa Google para os dados coincidirem.
