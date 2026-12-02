@@ -1,9 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kspadvogado.pt/</loc></url>
-  <url><loc>https://kspadvogado.pt/fr/</loc></url>
-  <url><loc>https://kspadvogado.pt/en/</loc></url>
-  <url><loc>https://kspadvogado.pt/privacidade.html</loc></url>
-  <url><loc>https://kspadvogado.pt/fr/confidentialite.html</loc></url>
-  <url><loc>https://kspadvogado.pt/en/privacy.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kspadvogado.pt/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kspadvogado.pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kspadvogado.pt/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kspadvogado.pt/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kspadvogado.pt/"/>
+  </url>
+  <url>
+    <loc>https://kspadvogado.pt/fr/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kspadvogado.pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kspadvogado.pt/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kspadvogado.pt/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kspadvogado.pt/"/>
+  </url>
+  <url>
+    <loc>https://kspadvogado.pt/en/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://kspadvogado.pt/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kspadvogado.pt/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kspadvogado.pt/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kspadvogado.pt/"/>
+  </url>
 </urlset>
