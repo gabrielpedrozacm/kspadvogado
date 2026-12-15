@@ -11,6 +11,7 @@ from html import escape
 from pathlib import Path
 
 from privacy_content import FILES as PRIV_FILES, PRIVACY, UPDATED
+from guides_content import GUIDES, LABELS as GUIDE_LABELS
 
 ROOT = Path(__file__).parent
 
@@ -438,6 +439,9 @@ def sitemap():
     urls = "".join(
         f"\n  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{today}</lastmod>{links}\n  </url>" for _, _, _, p in LANGS
     )
+    urls += "".join(
+        f"\n  <url>\n    <loc>{SITE}fr/{g['slug']}/</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for g in GUIDES
+    )
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
             f"{urls}\n</urlset>\n")
@@ -463,8 +467,12 @@ def page(code):
 
     degrees = "".join(f"<li>{escape(d)}</li>" for d in c["degrees"])
     about = "".join(f"<p>{p}</p>" for p in c["about"])
+    guide_by_area = {g["area"]: g for g in GUIDES} if code == "fr" else {}
     areas = "".join(
-        f'<li class="area reveal"><span class="num">{n:02d}</span><h4>{escape(t)}</h4><p>{escape(d)}</p></li>'
+        f'<li class="area reveal"><span class="num">{n:02d}</span><h4>{escape(t)}</h4><p>{escape(d)}'
+        + (f' <a class="area-link" href="{guide_by_area[n - 1]["slug"]}/">{escape(GUIDE_LABELS["read_guide"])} →</a>'
+           if n - 1 in guide_by_area else "")
+        + "</p></li>"
         for n, (t, d) in enumerate(c["areas"], 1)
     )
     services = "".join(
@@ -677,7 +685,127 @@ def privacy_page(code):
 """
 
 
+def guide_blocks(blocks):
+    html, items = [], []
+    for b in blocks + [""]:
+        if b.startswith("- "):
+            items.append(f"<li>{escape(b[2:])}</li>")
+            continue
+        if items:
+            html.append(f"<ul>{''.join(items)}</ul>"); items = []
+        if b:
+            html.append(f"<p>{escape(b)}</p>")
+    return "".join(html)
+
+
+def guide_page(g):
+    """Página de guia em francês: fr/<slug>/index.html."""
+    code, c, L = "fr", CONTENT["fr"], GUIDE_LABELS
+    depth = "../../"
+    a = depth + "assets/"
+    home = "../"
+    url = f"{SITE}fr/{g['slug']}/"
+    body = "".join(f'<section><h2>{escape(t)}</h2>{guide_blocks(bl)}</section>' for t, bl in g["sections"])
+    others = "".join(f'<li><a href="../{o["slug"]}/">{escape(o["title"])}</a></li>' for o in GUIDES if o is not g)
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": g["title"],
+                "description": g["description"],
+                "inLanguage": "fr",
+                "url": url,
+                "mainEntityOfPage": url,
+                "image": SITE + "assets/og-image.jpg",
+                "author": {"@type": "Person", "@id": SITE + "#kilian", "name": "Kilian de Sousa Pinget",
+                           "jobTitle": c["role"], "url": SITE + "fr/"},
+                "publisher": {"@id": SITE + "#escritorio"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Kilian de Sousa Pinget · Avocat", "item": SITE + "fr/"},
+                    {"@type": "ListItem", "position": 2, "name": g["title"], "item": url},
+                ],
+            },
+        ],
+    }
+    ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(g['seo_title'])}</title>
+  <meta name="description" content="{escape(g['description'])}">
+  <meta name="theme-color" content="#13221d">
+  <link rel="canonical" href="{url}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kilian de Sousa Pinget · Avocat">
+  <meta property="og:url" content="{url}">
+  <meta property="og:title" content="{escape(g['title'])}">
+  <meta property="og:description" content="{escape(g['description'])}">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="{SITE}assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{a}favicon.png">
+  <link rel="apple-touch-icon" href="{a}favicon.png">
+  <script type="application/ld+json">{ld_json}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{a}styles.css">
+</head>
+<body class="legal-page guide-page">
+  <header class="site-header" id="top">
+    <div class="bar">
+      <a class="brand" href="{home}" aria-label="Kilian de Sousa Pinget">
+        <img src="{a}monogram-green.webp" alt="" width="22" height="31">
+        <span>Kilian de Sousa Pinget <em>· {escape(c['role'])}</em></span>
+      </a>
+      <div class="bar-end" style="margin-left:auto">
+        <a class="btn btn-dark btn-sm" href="{home}#contactos">{escape(c['cta'])}</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="legal">
+    <div class="wrap legal-wrap">
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{home}">Accueil</a> <span aria-hidden="true">/</span> {escape(L['guides_title'])}</nav>
+      <p class="kicker">{escape(g['kicker'])}</p>
+      <h1>{escape(g['title'])}</h1>
+      <p class="legal-date">Par Kilian de Sousa Pinget, avocat au Portugal (Ordre des Avocats, n.º 67695L)</p>
+      <p class="lead">{escape(g['lead'])}</p>
+      {body}
+      <aside class="guide-cta">
+        <h2>{escape(L['cta_title'])}</h2>
+        <p>{escape(L['cta_text'])}</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-light" href="{home}#contactos">{escape(L['cta_btn'])} {ICON['arrow']}</a>
+          <a class="btn btn-ghost" href="{PHONE_HREF}">{ICON['phone']} {escape(PHONE)}</a>
+        </div>
+      </aside>
+      <p class="guide-note">{escape(L['disclaimer'])}</p>
+      <section class="guide-more"><h2>{escape(L['other_guides'])}</h2><ul>{others}</ul></section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap foot-base"><span>© 2026 Kilian de Sousa Pinget. {escape(c['rights'])}</span><span><a href="{home}">{escape(L['back_home'])}</a> · Ordre des Avocats portugais · 67695L</span></div>
+  </footer>
+  <script src="{a}site.js" defer></script>
+</body>
+</html>
+"""
+
+
 if __name__ == "__main__":
+    for g in GUIDES:
+        gout = ROOT / "fr" / g["slug"] / "index.html"
+        gout.parent.mkdir(parents=True, exist_ok=True)
+        gout.write_text(guide_page(g), encoding="utf-8")
+        print("ok", gout.relative_to(ROOT))
     for code, _, _, path in LANGS:
         out = ROOT / path / "index.html" if path else ROOT / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
