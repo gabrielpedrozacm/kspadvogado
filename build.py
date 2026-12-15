@@ -11,6 +11,7 @@ from html import escape
 from pathlib import Path
 
 from privacy_content import FILES as PRIV_FILES, PRIVACY, UPDATED
+from guides_content import GUIDES, LABELS as GUIDE_LABELS
 
 ROOT = Path(__file__).parent
 
@@ -28,12 +29,13 @@ LANGS = [("pt", "PT", "Português", ""), ("fr", "FR", "Français", "fr/"), ("en"
 CONTENT = {
     "pt": {
         "html_lang": "pt-PT",
-        "title": "Kilian de Sousa Pinget · Advogado em Lisboa e Viseu",
-        "description": "Advogado em Lisboa e Viseu: trabalho, família e heranças, imobiliário, nacionalidade e empresas. Atendimento em português, francês e inglês.",
+        "title": "Advogado em Lisboa e Viseu, fala francês · Kilian de Sousa Pinget",
+        "description": "Advogado português e francófono em Lisboa (Amoreiras) e Viseu: família e heranças, imobiliário, nacionalidade, trabalho e empresas. Primeiro contacto gratuito.",
         "role": "Advogado",
         "nav": ["Sobre mim", "Áreas de Prática e Serviços", "Perguntas Frequentes", "Contactos"],
         "cta": "Marcar consulta",
         "menu": "Menu",
+        "hero_eyebrow": "Advogado português e francófono em Lisboa e Viseu",
         "hero_title": ["Os seus direitos.", "As suas decisões.", "O apoio jurídico para os compreender."],
         "hero_points": [
             "Represento particulares, famílias e empresas em Portugal",
@@ -47,7 +49,7 @@ CONTENT = {
             ("Atendimento", "Presencial ou por videochamada, com agendamento prévio.", "Segunda a sexta-feira · 10:00–18:00"),
         ],
         "about_kicker": "Sobre mim",
-        "about_title": "Advogado",
+        "about_title": "Advogado português e francófono",
         "degrees": [
             "Licenciado em Direito",
             "Mestre em Direito e Prática Jurídica, especialidade de Direito Civil",
@@ -59,7 +61,7 @@ CONTENT = {
             "O português e o francês são as minhas línguas maternas, o que me permite trabalhar e comunicar diretamente em ambas, acompanhando questões jurídicas em diferentes contextos linguísticos e culturais. Desenvolvo igualmente atividade em inglês.",
             "Acredito numa advocacia próxima e independente, assente no rigor jurídico, na comunicação clara e na compreensão das necessidades concretas de cada pessoa e de cada negócio.",
         ],
-        "photo_alt": "Retrato de Kilian de Sousa Pinget",
+        "photo_alt": "Kilian de Sousa Pinget, advogado em Lisboa e Viseu",
         "areas_kicker": "Áreas de Prática e Serviços",
         "areas_title": "Como posso ajudar",
         "areas_lead": "Cada cliente merece um aconselhamento rigoroso e dedicado na área que o afeta diretamente. Eis como posso ajudar.",
@@ -115,12 +117,13 @@ CONTENT = {
     },
     "fr": {
         "html_lang": "fr",
-        "title": "Kilian de Sousa Pinget · Avocat à Lisbonne et Viseu",
-        "description": "Avocat francophone au Portugal, à Lisbonne et Viseu : immobilier, nationalité, famille et successions, travail, entreprises. En français, portugais et anglais.",
+        "title": "Avocat francophone au Portugal, Lisbonne et Viseu · Kilian de Sousa Pinget",
+        "description": "Avocat franco-portugais à Lisbonne et Viseu, de langue maternelle française : immobilier, succession, nationalité portugaise, famille, travail. Premier contact gratuit.",
         "role": "Avocat",
         "nav": ["À propos", "Domaines et services", "Questions fréquentes", "Contact"],
         "cta": "Prendre rendez-vous",
         "menu": "Menu",
+        "hero_eyebrow": "Avocat franco-portugais à Lisbonne et Viseu",
         "hero_title": ["Vos droits.", "Vos décisions.", "Le conseil juridique pour les comprendre."],
         "hero_points": [
             "Je représente particuliers, familles et entreprises au Portugal",
@@ -134,7 +137,7 @@ CONTENT = {
             ("Consultations", "Au cabinet ou par visioconférence, sur rendez-vous.", "Du lundi au vendredi · 10h00–18h00"),
         ],
         "about_kicker": "À propos",
-        "about_title": "Avocat",
+        "about_title": "Avocat portugais francophone",
         "degrees": [
             "Licence en droit",
             "Master en droit et pratique juridique, spécialité droit civil",
@@ -146,7 +149,7 @@ CONTENT = {
             "Le portugais et le français sont mes langues maternelles, ce qui me permet de travailler et de communiquer directement dans les deux langues et de suivre des questions juridiques dans des contextes linguistiques et culturels différents. J'exerce également en anglais.",
             "Je crois en une pratique du droit proche et indépendante, fondée sur la rigueur juridique, une communication claire et la compréhension des besoins concrets de chaque personne et de chaque entreprise.",
         ],
-        "photo_alt": "Portrait de Kilian de Sousa Pinget",
+        "photo_alt": "Kilian de Sousa Pinget, avocat francophone à Lisbonne et Viseu",
         "areas_kicker": "Domaines d'intervention et services",
         "areas_title": "Comment je peux vous aider",
         "areas_lead": "Chaque client mérite un conseil rigoureux et attentif dans le domaine qui le concerne directement. Voici comment je peux vous aider.",
@@ -202,12 +205,13 @@ CONTENT = {
     },
     "en": {
         "html_lang": "en",
-        "title": "Kilian de Sousa Pinget · Lawyer in Lisbon and Viseu",
-        "description": "English-speaking lawyer in Portugal, based in Lisbon and Viseu: real estate, residency and nationality, family, employment and business law.",
+        "title": "English-Speaking Lawyer in Lisbon and Viseu, Portugal · Kilian de Sousa Pinget",
+        "description": "English and French-speaking lawyer in Lisbon and Viseu, Portugal: real estate, residency and Portuguese nationality, inheritance, family, employment and business law.",
         "role": "Lawyer",
         "nav": ["About", "Practice areas and services", "FAQ", "Contact"],
         "cta": "Book a consultation",
         "menu": "Menu",
+        "hero_eyebrow": "English and French-speaking lawyer in Lisbon and Viseu, Portugal",
         "hero_title": ["Your rights.", "Your decisions.", "The legal advice to understand them."],
         "hero_points": [
             "I represent individuals, families and businesses in Portugal",
@@ -221,7 +225,7 @@ CONTENT = {
             ("Consultations", "In person or by video call, by appointment.", "Monday to Friday · 10:00–18:00"),
         ],
         "about_kicker": "About",
-        "about_title": "Lawyer",
+        "about_title": "Portuguese lawyer, French and English-speaking",
         "degrees": [
             "Law degree (Licenciatura em Direito)",
             "Master's in Law and Legal Practice, specialising in Civil Law",
@@ -233,7 +237,7 @@ CONTENT = {
             "Portuguese and French are my native languages, so I can work and communicate directly in both and handle legal matters across different linguistic and cultural contexts. I also work in English.",
             "I believe in a close and independent practice, built on legal rigour, clear communication and an understanding of the real needs of each person and each business.",
         ],
-        "photo_alt": "Portrait of Kilian de Sousa Pinget",
+        "photo_alt": "Kilian de Sousa Pinget, lawyer in Lisbon and Viseu, Portugal",
         "areas_kicker": "Practice areas and services",
         "areas_title": "How I can help",
         "areas_lead": "Every client deserves rigorous, dedicated advice in the area that affects them directly. Here is how I can help.",
@@ -317,7 +321,7 @@ def hero_html(c, a, variant="v0"):
     for f in c["facts"]:
         tag = f'<span class="tag">{escape(f[2])}</span>' if len(f) > 2 else ""
         facts.append(f'<div class="fact"><h3>{escape(f[0])}</h3><p>{escape(f[1])}</p>{tag}</div>')
-    title = "".join(f"<span>{escape(l)}</span>" for l in c["hero_title"])
+    title = f'<span class="hero-eyebrow">{escape(c["hero_eyebrow"])}</span>' + "".join(f"<span>{escape(l)}</span>" for l in c["hero_title"])
     return f"""    <section class="hero hero--{variant}">
       <img class="hero-mark" src="{a}monogram-white.webp" alt="" aria-hidden="true">
       <div class="wrap hero-grid">
@@ -435,6 +439,9 @@ def sitemap():
     urls = "".join(
         f"\n  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{today}</lastmod>{links}\n  </url>" for _, _, _, p in LANGS
     )
+    urls += "".join(
+        f"\n  <url>\n    <loc>{SITE}fr/{g['slug']}/</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for g in GUIDES
+    )
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
             f"{urls}\n</urlset>\n")
@@ -460,8 +467,12 @@ def page(code):
 
     degrees = "".join(f"<li>{escape(d)}</li>" for d in c["degrees"])
     about = "".join(f"<p>{p}</p>" for p in c["about"])
+    guide_by_area = {g["area"]: g for g in GUIDES} if code == "fr" else {}
     areas = "".join(
-        f'<li class="area reveal"><span class="num">{n:02d}</span><h4>{escape(t)}</h4><p>{escape(d)}</p></li>'
+        f'<li class="area reveal"><span class="num">{n:02d}</span><h4>{escape(t)}</h4><p>{escape(d)}'
+        + (f' <a class="area-link" href="{guide_by_area[n - 1]["slug"]}/">{escape(GUIDE_LABELS["read_guide"])} →</a>'
+           if n - 1 in guide_by_area else "")
+        + "</p></li>"
         for n, (t, d) in enumerate(c["areas"], 1)
     )
     services = "".join(
@@ -674,7 +685,127 @@ def privacy_page(code):
 """
 
 
+def guide_blocks(blocks):
+    html, items = [], []
+    for b in blocks + [""]:
+        if b.startswith("- "):
+            items.append(f"<li>{escape(b[2:])}</li>")
+            continue
+        if items:
+            html.append(f"<ul>{''.join(items)}</ul>"); items = []
+        if b:
+            html.append(f"<p>{escape(b)}</p>")
+    return "".join(html)
+
+
+def guide_page(g):
+    """Página de guia em francês: fr/<slug>/index.html."""
+    code, c, L = "fr", CONTENT["fr"], GUIDE_LABELS
+    depth = "../../"
+    a = depth + "assets/"
+    home = "../"
+    url = f"{SITE}fr/{g['slug']}/"
+    body = "".join(f'<section><h2>{escape(t)}</h2>{guide_blocks(bl)}</section>' for t, bl in g["sections"])
+    others = "".join(f'<li><a href="../{o["slug"]}/">{escape(o["title"])}</a></li>' for o in GUIDES if o is not g)
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": g["title"],
+                "description": g["description"],
+                "inLanguage": "fr",
+                "url": url,
+                "mainEntityOfPage": url,
+                "image": SITE + "assets/og-image.jpg",
+                "author": {"@type": "Person", "@id": SITE + "#kilian", "name": "Kilian de Sousa Pinget",
+                           "jobTitle": c["role"], "url": SITE + "fr/"},
+                "publisher": {"@id": SITE + "#escritorio"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Kilian de Sousa Pinget · Avocat", "item": SITE + "fr/"},
+                    {"@type": "ListItem", "position": 2, "name": g["title"], "item": url},
+                ],
+            },
+        ],
+    }
+    ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(g['seo_title'])}</title>
+  <meta name="description" content="{escape(g['description'])}">
+  <meta name="theme-color" content="#13221d">
+  <link rel="canonical" href="{url}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kilian de Sousa Pinget · Avocat">
+  <meta property="og:url" content="{url}">
+  <meta property="og:title" content="{escape(g['title'])}">
+  <meta property="og:description" content="{escape(g['description'])}">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="{SITE}assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{a}favicon.png">
+  <link rel="apple-touch-icon" href="{a}favicon.png">
+  <script type="application/ld+json">{ld_json}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{a}styles.css">
+</head>
+<body class="legal-page guide-page">
+  <header class="site-header" id="top">
+    <div class="bar">
+      <a class="brand" href="{home}" aria-label="Kilian de Sousa Pinget">
+        <img src="{a}monogram-green.webp" alt="" width="22" height="31">
+        <span>Kilian de Sousa Pinget <em>· {escape(c['role'])}</em></span>
+      </a>
+      <div class="bar-end" style="margin-left:auto">
+        <a class="btn btn-dark btn-sm" href="{home}#contactos">{escape(c['cta'])}</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="legal">
+    <div class="wrap legal-wrap">
+      <nav class="crumbs" aria-label="Fil d'Ariane"><a href="{home}">Accueil</a> <span aria-hidden="true">/</span> {escape(L['guides_title'])}</nav>
+      <p class="kicker">{escape(g['kicker'])}</p>
+      <h1>{escape(g['title'])}</h1>
+      <p class="legal-date">Par Kilian de Sousa Pinget, avocat au Portugal (Ordre des Avocats, n.º 67695L)</p>
+      <p class="lead">{escape(g['lead'])}</p>
+      {body}
+      <aside class="guide-cta">
+        <h2>{escape(L['cta_title'])}</h2>
+        <p>{escape(L['cta_text'])}</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-light" href="{home}#contactos">{escape(L['cta_btn'])} {ICON['arrow']}</a>
+          <a class="btn btn-ghost" href="{PHONE_HREF}">{ICON['phone']} {escape(PHONE)}</a>
+        </div>
+      </aside>
+      <p class="guide-note">{escape(L['disclaimer'])}</p>
+      <section class="guide-more"><h2>{escape(L['other_guides'])}</h2><ul>{others}</ul></section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap foot-base"><span>© 2026 Kilian de Sousa Pinget. {escape(c['rights'])}</span><span><a href="{home}">{escape(L['back_home'])}</a> · Ordre des Avocats portugais · 67695L</span></div>
+  </footer>
+  <script src="{a}site.js" defer></script>
+</body>
+</html>
+"""
+
+
 if __name__ == "__main__":
+    for g in GUIDES:
+        gout = ROOT / "fr" / g["slug"] / "index.html"
+        gout.parent.mkdir(parents=True, exist_ok=True)
+        gout.write_text(guide_page(g), encoding="utf-8")
+        print("ok", gout.relative_to(ROOT))
     for code, _, _, path in LANGS:
         out = ROOT / path / "index.html" if path else ROOT / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)

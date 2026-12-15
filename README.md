@@ -41,3 +41,9 @@ Open Graph/Twitter com `assets/og-image.jpg` (1200×630, imagem de partilha), e 
 schema.org (`LegalService` + `Person`) com morada, horário, línguas e áreas de prática.
 O `sitemap.xml` também é gerado pelo `build.py` (só as três páginas principais; as de privacidade são `noindex`).
 Se mudar a morada, telefone ou horário, mude também no Perfil de Empresa Google para os dados coincidirem.
+
+## Guias em francês
+
+Textos em `guides_content.py` (um guia por entrada em `GUIDES`). `python3 build.py` gera `fr/<slug>/index.html`,
+junta o link "Lire le guide" à área de prática correspondente na página FR e acrescenta o guia ao `sitemap.xml`.
+O conteúdo jurídico deve ser revisto pelo Kilian antes de cada publicação.
