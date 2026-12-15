@@ -28,12 +28,13 @@ LANGS = [("pt", "PT", "Português", ""), ("fr", "FR", "Français", "fr/"), ("en"
 CONTENT = {
     "pt": {
         "html_lang": "pt-PT",
-        "title": "Kilian de Sousa Pinget · Advogado em Lisboa e Viseu",
-        "description": "Advogado em Lisboa e Viseu: trabalho, família e heranças, imobiliário, nacionalidade e empresas. Atendimento em português, francês e inglês.",
+        "title": "Advogado em Lisboa e Viseu, fala francês · Kilian de Sousa Pinget",
+        "description": "Advogado português e francófono em Lisboa (Amoreiras) e Viseu: família e heranças, imobiliário, nacionalidade, trabalho e empresas. Primeiro contacto gratuito.",
         "role": "Advogado",
         "nav": ["Sobre mim", "Áreas de Prática e Serviços", "Perguntas Frequentes", "Contactos"],
         "cta": "Marcar consulta",
         "menu": "Menu",
+        "hero_eyebrow": "Advogado português e francófono em Lisboa e Viseu",
         "hero_title": ["Os seus direitos.", "As suas decisões.", "O apoio jurídico para os compreender."],
         "hero_points": [
             "Represento particulares, famílias e empresas em Portugal",
@@ -47,7 +48,7 @@ CONTENT = {
             ("Atendimento", "Presencial ou por videochamada, com agendamento prévio.", "Segunda a sexta-feira · 10:00–18:00"),
         ],
         "about_kicker": "Sobre mim",
-        "about_title": "Advogado",
+        "about_title": "Advogado português e francófono",
         "degrees": [
             "Licenciado em Direito",
             "Mestre em Direito e Prática Jurídica, especialidade de Direito Civil",
@@ -59,7 +60,7 @@ CONTENT = {
             "O português e o francês são as minhas línguas maternas, o que me permite trabalhar e comunicar diretamente em ambas, acompanhando questões jurídicas em diferentes contextos linguísticos e culturais. Desenvolvo igualmente atividade em inglês.",
             "Acredito numa advocacia próxima e independente, assente no rigor jurídico, na comunicação clara e na compreensão das necessidades concretas de cada pessoa e de cada negócio.",
         ],
-        "photo_alt": "Retrato de Kilian de Sousa Pinget",
+        "photo_alt": "Kilian de Sousa Pinget, advogado em Lisboa e Viseu",
         "areas_kicker": "Áreas de Prática e Serviços",
         "areas_title": "Como posso ajudar",
         "areas_lead": "Cada cliente merece um aconselhamento rigoroso e dedicado na área que o afeta diretamente. Eis como posso ajudar.",
@@ -115,12 +116,13 @@ CONTENT = {
     },
     "fr": {
         "html_lang": "fr",
-        "title": "Kilian de Sousa Pinget · Avocat à Lisbonne et Viseu",
-        "description": "Avocat francophone au Portugal, à Lisbonne et Viseu : immobilier, nationalité, famille et successions, travail, entreprises. En français, portugais et anglais.",
+        "title": "Avocat francophone au Portugal, Lisbonne et Viseu · Kilian de Sousa Pinget",
+        "description": "Avocat franco-portugais à Lisbonne et Viseu, de langue maternelle française : immobilier, succession, nationalité portugaise, famille, travail. Premier contact gratuit.",
         "role": "Avocat",
         "nav": ["À propos", "Domaines et services", "Questions fréquentes", "Contact"],
         "cta": "Prendre rendez-vous",
         "menu": "Menu",
+        "hero_eyebrow": "Avocat franco-portugais à Lisbonne et Viseu",
         "hero_title": ["Vos droits.", "Vos décisions.", "Le conseil juridique pour les comprendre."],
         "hero_points": [
             "Je représente particuliers, familles et entreprises au Portugal",
@@ -134,7 +136,7 @@ CONTENT = {
             ("Consultations", "Au cabinet ou par visioconférence, sur rendez-vous.", "Du lundi au vendredi · 10h00–18h00"),
         ],
         "about_kicker": "À propos",
-        "about_title": "Avocat",
+        "about_title": "Avocat portugais francophone",
         "degrees": [
             "Licence en droit",
             "Master en droit et pratique juridique, spécialité droit civil",
@@ -146,7 +148,7 @@ CONTENT = {
             "Le portugais et le français sont mes langues maternelles, ce qui me permet de travailler et de communiquer directement dans les deux langues et de suivre des questions juridiques dans des contextes linguistiques et culturels différents. J'exerce également en anglais.",
             "Je crois en une pratique du droit proche et indépendante, fondée sur la rigueur juridique, une communication claire et la compréhension des besoins concrets de chaque personne et de chaque entreprise.",
         ],
-        "photo_alt": "Portrait de Kilian de Sousa Pinget",
+        "photo_alt": "Kilian de Sousa Pinget, avocat francophone à Lisbonne et Viseu",
         "areas_kicker": "Domaines d'intervention et services",
         "areas_title": "Comment je peux vous aider",
         "areas_lead": "Chaque client mérite un conseil rigoureux et attentif dans le domaine qui le concerne directement. Voici comment je peux vous aider.",
@@ -202,12 +204,13 @@ CONTENT = {
     },
     "en": {
         "html_lang": "en",
-        "title": "Kilian de Sousa Pinget · Lawyer in Lisbon and Viseu",
-        "description": "English-speaking lawyer in Portugal, based in Lisbon and Viseu: real estate, residency and nationality, family, employment and business law.",
+        "title": "English-Speaking Lawyer in Lisbon and Viseu, Portugal · Kilian de Sousa Pinget",
+        "description": "English and French-speaking lawyer in Lisbon and Viseu, Portugal: real estate, residency and Portuguese nationality, inheritance, family, employment and business law.",
         "role": "Lawyer",
         "nav": ["About", "Practice areas and services", "FAQ", "Contact"],
         "cta": "Book a consultation",
         "menu": "Menu",
+        "hero_eyebrow": "English and French-speaking lawyer in Lisbon and Viseu, Portugal",
         "hero_title": ["Your rights.", "Your decisions.", "The legal advice to understand them."],
         "hero_points": [
             "I represent individuals, families and businesses in Portugal",
@@ -221,7 +224,7 @@ CONTENT = {
             ("Consultations", "In person or by video call, by appointment.", "Monday to Friday · 10:00–18:00"),
         ],
         "about_kicker": "About",
-        "about_title": "Lawyer",
+        "about_title": "Portuguese lawyer, French and English-speaking",
         "degrees": [
             "Law degree (Licenciatura em Direito)",
             "Master's in Law and Legal Practice, specialising in Civil Law",
@@ -233,7 +236,7 @@ CONTENT = {
             "Portuguese and French are my native languages, so I can work and communicate directly in both and handle legal matters across different linguistic and cultural contexts. I also work in English.",
             "I believe in a close and independent practice, built on legal rigour, clear communication and an understanding of the real needs of each person and each business.",
         ],
-        "photo_alt": "Portrait of Kilian de Sousa Pinget",
+        "photo_alt": "Kilian de Sousa Pinget, lawyer in Lisbon and Viseu, Portugal",
         "areas_kicker": "Practice areas and services",
         "areas_title": "How I can help",
         "areas_lead": "Every client deserves rigorous, dedicated advice in the area that affects them directly. Here is how I can help.",
@@ -317,7 +320,7 @@ def hero_html(c, a, variant="v0"):
     for f in c["facts"]:
         tag = f'<span class="tag">{escape(f[2])}</span>' if len(f) > 2 else ""
         facts.append(f'<div class="fact"><h3>{escape(f[0])}</h3><p>{escape(f[1])}</p>{tag}</div>')
-    title = "".join(f"<span>{escape(l)}</span>" for l in c["hero_title"])
+    title = f'<span class="hero-eyebrow">{escape(c["hero_eyebrow"])}</span>' + "".join(f"<span>{escape(l)}</span>" for l in c["hero_title"])
     return f"""    <section class="hero hero--{variant}">
       <img class="hero-mark" src="{a}monogram-white.webp" alt="" aria-hidden="true">
       <div class="wrap hero-grid">
